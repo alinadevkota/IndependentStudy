@@ -1008,6 +1008,11 @@ def source_box():
             f'(Spring 2026), taught by Yutong He.</p>\n</aside>\n')
 
 
+def soft_nav():
+    # in-place page changes within the study (see assets/js/soft-nav.js)
+    return f'<script src="{url("/assets/js/soft-nav.js")}" data-base="{url(PRE + "/")}" defer></script>\n'
+
+
 def index_pane(cur):
     out = ['<nav class="doc__index" aria-label="All topics">\n'
            f'<p class="doc__index-head"><a href="{url(PRE + "/")}">{STUDY["title"]}</a></p>\n']
@@ -1064,6 +1069,7 @@ def lecture_page(L):
     out.append(source_box())
     out.append('</div>\n</div>\n')
     out.append(f'<script src="{url("/assets/js/index-pane.js")}" defer></script>\n')
+    out.append(soft_nav())
     if any(d.get("widget") == "vae" for d in L["demos"]):
         out.append(f'<script src="{url("/vae-data.js")}"></script>\n')
     if any(d.get("widget") for d in L["demos"]):
@@ -1096,7 +1102,7 @@ def study_page():
             f'<p class="lede">{STUDY["lede"]}</p>\n\n' +
             "".join(f'<p class="grp">{name}</p>\n<div class="topics">\n' + "".join(topic_row(BY_SLUG[sl]) for sl in slugs) + '</div>\n'
                     for name, slugs in GROUPS) +
-            source_box())
+            source_box() + soft_nav())
 
 
 STUDIES = [STUDY]   # add the next independent study here

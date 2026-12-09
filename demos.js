@@ -456,8 +456,8 @@
       ctx.clearRect(0, 0, W, H);
       draw(ctx, W, H);
     };
-    if (window.ResizeObserver) new ResizeObserver(paint).observe(cv);
-    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(paint); ro.observe(cv); OBSERVERS.push(ro); }
+    const mo = new MutationObserver(paint); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); OBSERVERS.push(mo);
     paint.cv = cv;
     return paint;
   }
@@ -487,7 +487,8 @@
   const classPal = () => [css("c1"), css("c2"), css("c3")];
 
   // One camera can drive several canvases (they rotate together) and one animation loop.
-  function camera() { return { yaw: 0.5, pitch: 0.6, spin: !reduced(), dragging: false, paints: [], raf: 0, step: null }; }
+  const CAMS = [], OBSERVERS = [];   // kept so a page change can stop every animation and observer
+  function camera() { const c = { yaw: 0.5, pitch: 0.6, spin: !reduced(), dragging: false, paints: [], raf: 0, step: null }; CAMS.push(c); return c; }
   function camPaint(cam) { cam.paints.forEach((p) => p()); }
   function camRun(cam) {
     cancelAnimationFrame(cam.raf);
@@ -925,5 +926,12 @@
       try { f(root); } catch (e) { root.textContent = "This demo could not start: " + e.message; }
     });
   }
+  // stop everything the current page's demos started (used when the page content is swapped in place)
+  function teardown() {
+    CAMS.forEach((c) => { cancelAnimationFrame(c.raf); c.spin = false; c.step = null; c.paints = []; });
+    CAMS.length = 0;
+    OBSERVERS.forEach((o) => o.disconnect()); OBSERVERS.length = 0;
+  }
+  window.Demos = { boot, teardown };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
