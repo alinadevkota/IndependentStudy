@@ -11,9 +11,9 @@ hide_title: true
 <nav class="doc__index" aria-label="All topics">
 <p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
 <p class="grp">Foundations</p>
-<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations</a>
 <p class="grp">Generative models</p>
-<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion</a>
 <a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
 <a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
 <p class="grp">Sampling and control</p>
@@ -22,12 +22,16 @@ hide_title: true
 <a href="#d6a">How few steps can the sampler take?</a>
 <a href="#d6b">Sampling is ODE solving</a>
 </div>
-<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance</a>
 <p class="grp">Text-to-image models</p>
-<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Text-to-image</a>
 </nav>
 <div class="doc__main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Independent Studies</a><span class="crumbs__sep" aria-hidden="true">›</span><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">Fast sampling</span></nav>
+<header class="head">
 <h1 class="page__title">Fast sampling</h1>
+<p class="head__sub">Fewer steps with DDIM and ODE solvers</p>
+</header>
 <p class="lede">Vanilla DDPM needs about 1,000 network evaluations per sample. DDIM cuts that by skipping steps, and
          because sampling can be written as an ODE, solvers such as Heun and DPM-Solver cut it further. The interactive demo uses the <em>exact</em> noised score of the two pipes and the ring, with no trained network, so each difference comes from the sampler alone.</p>
 
@@ -58,10 +62,13 @@ hide_title: true
                  those steps are small enough.</p>
 </section>
 
-<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/flow-matching/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Flow matching</span></a><a class="pager__next" href="{{ '/diffusion-models/guidance/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Guidance and controllable generation</span></a></nav>
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/flow-matching/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Flow matching</span></a><a class="pager__next" href="{{ '/diffusion-models/guidance/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Guidance</span></a></nav>
 
-<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+<aside class="source">
+  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+  <p>These notes are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799: Diffusion &amp; Flow Matching</a> (Spring 2026), taught by Yutong He.</p>
+</aside>
 </div>
 </div>
-<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
-<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801941" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801941"></script>

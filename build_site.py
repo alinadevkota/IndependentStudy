@@ -636,38 +636,38 @@ for _id, _o in UNIFORM.items():
         _d.pop("img", None); _d.pop("alt", None)
 
 CONCEPTS = [
-    dict(slug="foundations", nav="Foundations", title="Foundations: latent variables and KL divergence", demos=["1b", "1d", "1k"],
+    dict(slug="foundations", nav="Foundations", title="Foundations", sub="Latent variables and KL divergence", demos=["1b", "1d", "1k"],
          card="A VAE on two pipes inside a ring and why it blurs and bridges the gaps, and the two directions of KL divergence.",
          lede=f"""A generative model fits a distribution {M}p<sub>θ</sub></span> to data. Before diffusion, the main routes were
          to maximize the likelihood directly, to add latent variables and maximize a lower bound (VAEs), or to train
          against a discriminator (GANs). Two ideas from that toolbox carry through everything else on this site: the
          variational bound, and the KL divergence it is built on."""),
-    dict(slug="diffusion", nav="Diffusion", title="Diffusion: noising and denoising", demos=["2a", "6d"],
+    dict(slug="diffusion", nav="Diffusion", title="Diffusion", sub="Noising and denoising", demos=["2a", "6d"],
          card="Noise two 3D pipes inside a ring and denoise them again, and what the network should predict: noise, data or velocity.",
          lede="""Diffusion destroys data gradually with Gaussian noise and learns to undo each small step. DDPM made this
          practical by fixing the reverse variances, predicting the added noise, and training with a simple unweighted loss."""),
-    dict(slug="score-based-models", nav="Score models", title="Score-based models", demos=["4d"], sim=True,
+    dict(slug="score-based-models", nav="Score models", title="Score-based models", sub="Learning the gradient of the density", demos=["4d"], sim=True,
          card="The three pitfalls of score-based sampling, and the reverse SDE against the probability-flow ODE on the same shape.",
          lede=f"""Instead of modeling the density, a score-based model learns its gradient,
          {M}∇<sub>x</sub> log p(x)</span>, trains it with denoising score matching, and samples with Langevin dynamics.
          This fails in three ways, and one fix handles all of them: add Gaussian noise at many levels and anneal from
          large to small. With infinitely many noise levels the process becomes an SDE."""),
-    dict(slug="flow-matching", nav="Flow matching", title="Flow matching", demos=["5a", "5b"],
+    dict(slug="flow-matching", nav="Flow matching", title="Flow matching", sub="Straight paths from noise to data", demos=["5a", "5b"],
          card="Why flow matching needs many steps, and how reflow straightens the paths.",
          lede="""Flow matching takes the simplest route from noise to data: draw a straight line between a noise sample
          and a data point and regress a velocity field onto its slope. Matching these per-pair velocities is equivalent
          to matching the marginal velocity field, and diffusion turns out to be one particular choice of path."""),
-    dict(slug="fast-sampling", nav="Fast sampling", title="Fast sampling", demos=["6a", "6b"],
+    dict(slug="fast-sampling", nav="Fast sampling", title="Fast sampling", sub="Fewer steps with DDIM and ODE solvers", demos=["6a", "6b"],
          card="DDIM with fewer and fewer steps, and why higher-order ODE solvers converge faster.",
          lede="""Vanilla DDPM needs about 1,000 network evaluations per sample. DDIM cuts that by skipping steps, and
          because sampling can be written as an ODE, solvers such as Heun and DPM-Solver cut it further. The interactive demo uses the <em>exact</em> noised score of the two pipes and the ring, with no trained network, so each difference comes from the sampler alone."""),
-    dict(slug="guidance", nav="Guidance", title="Guidance and controllable generation", demos=["7a", "7c"],
+    dict(slug="guidance", nav="Guidance", title="Guidance", sub="Controllable generation", demos=["7a", "7c"],
          card="The guidance scale, and SDEdit: editing from a rough sketch.",
          lede=f"""Bayes' rule splits a conditional score into the unconditional score plus a guidance term,
          {M}∇log p(x|c) = ∇log p(x) + ∇log p(c|x)</span>. That split makes it possible to steer a pretrained model
          with a classifier, with a loss on the predicted clean image, with a rough sketch (SDEdit), or with
          classifier-free guidance."""),
-    dict(slug="text-to-image", nav="Text-to-image", title="Latent diffusion and text conditioning", demos=["9a", "9b"],
+    dict(slug="text-to-image", nav="Text-to-image", title="Text-to-image", sub="Latent diffusion and text conditioning", demos=["9a", "9b"],
          card="Latent diffusion in miniature, and why prompts must be built from tokens.",
          lede="""Modern text-to-image systems such as Stable Diffusion 3 and FLUX combine an autoencoder that compresses
          images to a latent space, a diffusion or flow model in that space, a text encoder, and a way to feed text into
@@ -705,39 +705,67 @@ html[data-theme="dark"]{
   .page.page--centered{float:none;width:100%;max-width:860px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
 }
 
-/* ---- home: profile header */
-.home-profile{display:flex;flex-direction:column;align-items:center;text-align:center;margin:.5em 0 2.2em}
-.home-profile img{width:190px;height:190px;border-radius:50%;object-fit:cover;border:1px solid var(--global-border-color);padding:4px;margin:0 0 .9em}
-.home-profile p{margin:0}
-.home-profile__name{font-size:1.3em;font-weight:bold;color:var(--global-text-color)}
-.home-profile__bio{font-size:.9em;color:var(--sec-text);margin-top:.15em !important}
+/* ---- landing page: centred profile */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin:.6em auto 2.6em;max-width:40em}
+.hero__photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:1px solid var(--global-border-color);padding:5px;margin:0 0 1.1em;
+  box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.page__content .hero__name{margin:0;padding:0;border:0;font-size:1.75em;line-height:1.2}
+.page__content .hero__role{margin:.25em 0 0;font-size:1em;color:var(--sec-text)}
+.page__content .hero__facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 1.5em;margin:.55em 0 0;padding:0;font-size:.84em;color:var(--sec-text)}
+.page__content .hero__facts li{margin:0}
+.hero__facts i{margin-right:.45em}
+.page__content .hero__intro{margin:1.2em 0 0;font-size:.9em;line-height:1.65;color:var(--sec-text)}
+.hero__links{justify-content:center;margin-top:1.15em !important}
+.hero__links a{font-size:.8em;padding:.3em .85em !important}
+.hero__links i{margin-right:.45em}
 .chips{display:flex;flex-wrap:wrap;gap:.45em;margin:0;padding:0;list-style:none}
-.page__content .chips li{margin:0;line-height:1.2}
-.home-profile .chips{justify-content:center;margin-top:.9em}
-.home-profile .chips a{font-size:.8em}
-.home-profile .chips i{margin-right:.4em}
-.page__content .home-profile__facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 1.4em;margin:.5em 0 0;padding:0;font-size:.85em;color:var(--sec-text)}
-.page__content .home-profile__facts li{margin:0}
-.home-profile__facts i{margin-right:.45em}
-.page__content .home-profile__more{margin-top:1em !important;font-size:.85em;color:var(--sec-text)}
 .chips a{display:inline-block;padding:.16em .7em;border:1px solid var(--global-dark-border-color);border-radius:3px;
   font-size:.72em;font-weight:600;line-height:1.5;text-decoration:none;color:var(--global-link-color)}
 .chips a:hover{border-color:var(--global-link-color);text-decoration:none}
-.home-title{text-align:center;margin:0 0 .35em}
-.home-lede{text-align:center;color:var(--sec-text);font-size:.98em;margin:0 auto 1.8em;max-width:38em}
 
-/* ---- home: one card per independent study */
-.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,520px));justify-content:center;gap:1.4em;margin:1.4em 0 2em}
-.page__content a.study{display:flex;flex-direction:column;border:1px solid var(--global-border-color);border-radius:6px;overflow:hidden;
-  text-decoration:none;color:var(--global-text-color);transition:box-shadow .15s,transform .15s}
-.page__content a.study:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);transform:translateY(-2px);text-decoration:none}
-.study__thumb{display:block;background:#f2f3f3;line-height:0;border-bottom:1px solid var(--global-border-color)}
-.study__thumb img{display:block;width:100%;height:auto;border-radius:0}
-.study__title{display:block;padding:.85em 1em .25em;font-weight:bold;font-size:1.02em;line-height:1.3}
-.study__body{display:block;padding:0 1em 1.05em;font-size:.8em;line-height:1.55;color:var(--sec-text)}
+/* ---- landing page: one wide card per independent study */
+.studies{display:grid;gap:1.4em;margin:1.2em 0 2em}
+.study{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--global-border-color);border-radius:8px;overflow:hidden;
+  background:var(--d-card);transition:box-shadow .15s,border-color .15s}
+.study:hover{box-shadow:0 8px 24px rgba(0,0,0,.10);border-color:var(--global-dark-border-color)}
+.study__thumb{display:block;background:#f2f3f3;line-height:0;border-right:1px solid var(--global-border-color)}
+.study__thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.study__text{padding:1.3em 1.5em 1.4em;display:flex;flex-direction:column;align-items:flex-start}
+.page__content .study__title{margin:0 0 .4em;padding:0;border:0;font-size:1.2em;line-height:1.3}
+.study__title a{color:var(--global-text-color);text-decoration:none}
+.study__title a:hover{color:var(--global-link-color);text-decoration:none}
+.page__content .study__body{margin:0 0 1em;font-size:.84em;line-height:1.6;color:var(--sec-text)}
+.study .chips a{font-size:.72em}
+.page__content a.study__go{margin-top:1.2em;padding:.45em 1.1em;border-radius:4px;background:var(--d-accent);color:var(--d-on-accent);font-size:.82em;font-weight:600;text-decoration:none}
+.page__content a.study__go:hover{filter:brightness(.92);text-decoration:none}
+@media (max-width:640px){
+  .study{grid-template-columns:1fr}
+  .study__thumb{border-right:0;border-bottom:1px solid var(--global-border-color)}
+}
+@media (prefers-reduced-motion:reduce){.study{transition:none}}
+
+/* ---- breadcrumb and page header (study overview and topic pages) */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.15em .5em;margin:0 0 1.1em;font-size:.74em;color:var(--sec-text)}
+.page__content .crumbs a{color:var(--sec-text);text-decoration:none}
+.page__content .crumbs a:hover{color:var(--global-link-color);text-decoration:underline}
+.crumbs [aria-current]{color:var(--global-text-color);font-weight:600}
+.crumbs__sep{opacity:.6}
+.head{margin:0 0 1.1em;padding:0 0 .9em;border-bottom:1px solid var(--global-border-color);position:relative}
+.head::after{content:"";position:absolute;left:0;bottom:-1px;width:3.2em;height:3px;background:var(--d-accent)}
+.page__content .head .page__title{margin:0;padding:0;border:0;font-size:2em;line-height:1.2}
+.page__content .head__sub{margin:.3em 0 0;font-size:1.02em;color:var(--sec-text)}
 .page__content .doc__index-head a{color:inherit;text-decoration:none}
 .page__content .doc__index-head a:hover{color:var(--global-link-color)}
-@media (prefers-reduced-motion:reduce){.page__content a.study{transition:none}.page__content a.study:hover{transform:none}}
+
+/* ---- credit for the course the notes are based on */
+.source{display:flex;align-items:center;gap:.9em;margin:2.6em 0 0;padding:.85em 1.1em;border:1px solid var(--global-border-color);
+  border-left:3px solid var(--d-accent);border-radius:4px;background:var(--d-sunk)}
+.source i{font-size:1.15em;color:var(--d-accent)}
+.page__content .source p{margin:0;font-size:.82em;line-height:1.55;color:var(--sec-text)}
+
+/* ---- header bar: the outside link sits apart from the site's own pages */
+.masthead__menu-item--ext{border-left:1px solid var(--global-border-color)}
+.masthead__menu-item--ext i{margin-left:.45em;font-size:.72em;opacity:.7}
 
 /* ---- study overview: one row per concept (thumbnail, title, summary, links to its demos) */
 .topics{margin:0}
@@ -961,10 +989,23 @@ def url(path):
 
 
 # The site holds several independent studies; each has its own overview page and its topic pages below it.
-STUDY = dict(slug="diffusion-models", nav="Diffusion models", title="Diffusion and Flow-Based Models",
+STUDY = dict(slug="diffusion-models", nav="Diffusion &amp; Flow Models", title="Diffusion and Flow-Based Models",
              card="Diffusion, score-based models, flow matching, fast sampling, guidance and text-to-image, each with toy examples and interactive simulations on one shared 3D dataset.",
+             lede="How generative models turn noise into data, from the variational bound and score matching to flow matching, fast samplers, guidance and text-to-image systems. Each topic has the key equations and demos you can run in the page; most of them use one shared 3D dataset, so the methods can be compared directly.",
              thumb="study-diffusion")
 PRE = "/" + STUDY["slug"]
+
+
+def crumbs(*items):
+    """Breadcrumb trail; each item is (label, path), with path None for the current page."""
+    parts = [f'<a href="{url(path)}">{label}</a>' if path else f'<span aria-current="page">{label}</span>' for label, path in items]
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span class="crumbs__sep" aria-hidden="true">›</span>'.join(parts) + '</nav>\n'
+
+
+def source_box():
+    return (f'\n<aside class="source">\n  <i class="fas fa-graduation-cap" aria-hidden="true"></i>\n'
+            f'  <p>These notes are based on materials from <a href="{COURSE}">CMU 10-799: Diffusion &amp; Flow Matching</a> '
+            f'(Spring 2026), taught by Yutong He.</p>\n</aside>\n')
 
 
 def index_pane(cur):
@@ -991,7 +1032,9 @@ def index_pane(cur):
 def lecture_page(L):
     out = [front(L["title"], f"{PRE}/{L['slug']}/", "wide: true\nhide_title: true\n")]
     out.append('<div class="doc">\n' + index_pane(L) + '<div class="doc__main">\n')
-    out.append(f'<h1 class="page__title">{L["title"]}</h1>\n<p class="lede">{L["lede"]}</p>\n')
+    out.append(crumbs(("Independent Studies", "/"), (STUDY["title"], PRE + "/"), (L["title"], None)))
+    out.append(f'<header class="head">\n<h1 class="page__title">{L["title"]}</h1>\n<p class="head__sub">{L["sub"]}</p>\n</header>\n'
+               f'<p class="lede">{L["lede"]}</p>\n')
     out.append(eq_html(CONCEPT_EQ.get(L["slug"], [])))
     if L.get("sim"):
         out.append(f'<a class="sim" href="{url("/slide.html")}"><span>Interactive simulation: the three pitfalls and the Gaussian-noise fix</span><span aria-hidden="true">→</span></a>\n')
@@ -1018,7 +1061,7 @@ def lecture_page(L):
     prev = card(CONCEPTS[i-1], "pager__prev", "← Previous") if i > 0 else ""
     nxt = card(CONCEPTS[i+1], "pager__next", "Next →") if i < len(CONCEPTS) - 1 else ""
     out.append(f'\n<nav class="pager" aria-label="Previous and next topic">{prev}{nxt}</nav>\n')
-    out.append(f'\n<p class="credit">Based on <a href="{COURSE}">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>\n')
+    out.append(source_box())
     out.append('</div>\n</div>\n')
     out.append(f'<script src="{url("/assets/js/index-pane.js")}" defer></script>\n')
     if any(d.get("widget") == "vae" for d in L["demos"]):
@@ -1047,13 +1090,13 @@ def topic_row(C):
 def study_page():
     """Overview of one independent study: its topics, grouped."""
     return (front(STUDY["title"], PRE + "/", "hide_title: true\n") +
-            f'<h1 class="page__title home-title">{STUDY["title"]}</h1>\n'
-            f'<p class="home-lede">Toy examples and interactive simulations I built while working through '
-            f'<a href="{COURSE}">CMU 10-799 Diffusion &amp; Flow Matching</a> (Spring 2026, Yutong He).</p>\n\n' +
+            crumbs(("Independent Studies", "/"), (STUDY["title"], None)) +
+            f'<header class="head">\n<h1 class="page__title">{STUDY["title"]}</h1>\n'
+            f'<p class="head__sub">Notes, toy examples and interactive simulations</p>\n</header>\n'
+            f'<p class="lede">{STUDY["lede"]}</p>\n\n' +
             "".join(f'<p class="grp">{name}</p>\n<div class="topics">\n' + "".join(topic_row(BY_SLUG[sl]) for sl in slugs) + '</div>\n'
                     for name, slugs in GROUPS) +
-            f'\n<p class="credit">The notes here are based on materials from '
-            f'<a href="{COURSE}">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>\n')
+            source_box())
 
 
 STUDIES = [STUDY]   # add the next independent study here
@@ -1061,33 +1104,41 @@ STUDIES = [STUDY]   # add the next independent study here
 
 def study_card(S):
     href = url("/" + S["slug"] + "/")
-    return (f'<a class="study" href="{href}">\n'
-            f'  <span class="study__thumb"><img src="{url("/images/thumbs/" + S["thumb"] + ".png")}" width="800" height="600" alt="" loading="lazy"></span>\n'
-            f'  <span class="study__title">{S["title"]}</span>\n'
-            f'  <span class="study__body">{S["card"]}</span>\n'
-            f'</a>\n')
+    chips = "".join(f'<li><a href="{url("/" + S["slug"] + "/" + C["slug"] + "/")}">{C["title"]}</a></li>' for C in CONCEPTS)
+    return (f'<article class="study">\n'
+            f'  <a class="study__thumb" href="{href}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{url("/images/thumbs/" + S["thumb"] + ".png")}" width="800" height="600" alt="" loading="lazy"></a>\n'
+            f'  <div class="study__text">\n'
+            f'    <h2 class="study__title"><a href="{href}">{S["title"]}</a></h2>\n'
+            f'    <p class="study__body">{S["card"]}</p>\n'
+            f'    <ul class="chips">{chips}</ul>\n'
+            f'    <a class="study__go" href="{href}">Open the study <span aria-hidden="true">→</span></a>\n'
+            f'  </div>\n'
+            f'</article>\n')
 
 
 def index_page():
     profile = (
-        '<div class="home-profile">\n'
-        '  <img src="{{ \'/images/\' | append: site.author.avatar | relative_url }}" alt="{{ site.author.name }}">\n'
-        '  <p class="home-profile__name">{{ site.author.name }}</p>\n'
-        '  <p class="home-profile__bio">{{ site.author.bio }}</p>\n'
-        '  <ul class="home-profile__facts">\n'
+        '<section class="hero">\n'
+        '  <img class="hero__photo" src="{{ \'/images/\' | append: site.author.avatar | relative_url }}" alt="{{ site.author.name }}">\n'
+        '  <h1 class="hero__name">{{ site.author.name }}</h1>\n'
+        '  <p class="hero__role">{{ site.author.bio }}</p>\n'
+        '  <ul class="hero__facts">\n'
         '    {% if site.author.employer %}<li><i class="fas fa-fw fa-building-columns" aria-hidden="true"></i>{{ site.author.employer }}</li>{% endif %}\n'
         '    {% if site.author.location %}<li><i class="fas fa-fw fa-location-dot" aria-hidden="true"></i>{{ site.author.location }}</li>{% endif %}\n'
         '  </ul>\n'
-        '  <ul class="chips">\n'
+        '  <p class="hero__intro">This site collects the notes from my independent studies: toy examples and interactive '
+        'simulations I built to understand each topic. My research, publications and projects are on my '
+        '<a href="{{ site.author.uri }}">portfolio website</a>.</p>\n'
+        '  <ul class="chips hero__links">\n'
         '    {% if site.author.uri %}<li><a href="{{ site.author.uri }}"><i class="fas fa-fw fa-globe" aria-hidden="true"></i>Portfolio</a></li>{% endif %}\n'
         '    {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar ai-fw" aria-hidden="true"></i>Google Scholar</a></li>{% endif %}\n'
         '    {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}\n'
         '    {% if site.author.linkedin %}<li><a href="{{ site.author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}\n'
         '  </ul>\n'
-        '  {% if site.author.uri %}<p class="home-profile__more">My research, publications and projects are on my <a href="{{ site.author.uri }}">portfolio website</a>.</p>{% endif %}\n'
-        '</div>\n\n'
-        '<h1 class="page__title home-title">Independent Studies</h1>\n')
-    return front("", "/") + profile + '<div class="studies">\n' + "".join(study_card(S) for S in STUDIES) + '</div>\n'
+        '</section>\n\n')
+    return (front("", "/") + profile + '<p class="grp">Independent studies</p>\n<div class="studies">\n'
+            + "".join(study_card(S) for S in STUDIES) + '</div>\n')
 
 
 os.makedirs(os.path.join(ROOT, "assets", "css"), exist_ok=True)
@@ -1099,7 +1150,7 @@ os.makedirs(os.path.join(ROOT, "_data"), exist_ok=True)
 open(os.path.join(ROOT, "_data", "navigation.yml"), "w").write(
     "# Links in the header of the website (generated by build_site.py)\nmain:\n"
     + "".join(f'  - title: "{S["nav"]}"\n    url: /{S["slug"]}/\n' for S in STUDIES)
-    + '  - title: "About me"\n    url: https://alinadevkota.github.io\n')
+    + '  - title: "About me"\n    url: https://alinadevkota.github.io\n    external: true\n')
 open(os.path.join(ROOT, "_pages", STUDY["slug"] + ".html"), "w").write(study_page())
 open(os.path.join(ROOT, "_pages", "index.html"), "w").write(index_page())
 print("wrote", len(CONCEPTS), "concept pages;", sum(len(C["demos"]) for C in CONCEPTS), "demos")

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Foundations: latent variables and KL divergence"
+title: "Foundations"
 permalink: /diffusion-models/foundations/
 author_profile: false
 wide: true
@@ -11,24 +11,28 @@ hide_title: true
 <nav class="doc__index" aria-label="All topics">
 <p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
 <p class="grp">Foundations</p>
-<a class="doc__item is-current" href="{{ '/diffusion-models/foundations/' | relative_url }}" aria-current="page">Foundations: latent variables and KL divergence</a>
+<a class="doc__item is-current" href="{{ '/diffusion-models/foundations/' | relative_url }}" aria-current="page">Foundations</a>
 <div class="doc__sub">
 <a href="#d1b">A VAE, and why its samples are blurry</a>
 <a href="#d1d">Forward vs reverse KL</a>
 <a href="#d1k">The same comparison in one dimension</a>
 </div>
 <p class="grp">Generative models</p>
-<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion</a>
 <a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
 <a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
 <p class="grp">Sampling and control</p>
 <a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
-<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance</a>
 <p class="grp">Text-to-image models</p>
-<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Text-to-image</a>
 </nav>
 <div class="doc__main">
-<h1 class="page__title">Foundations: latent variables and KL divergence</h1>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Independent Studies</a><span class="crumbs__sep" aria-hidden="true">›</span><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">Foundations</span></nav>
+<header class="head">
+<h1 class="page__title">Foundations</h1>
+<p class="head__sub">Latent variables and KL divergence</p>
+</header>
 <p class="lede">A generative model fits a distribution <span class="m">p<sub>θ</sub></span> to data. Before diffusion, the main routes were
          to maximize the likelihood directly, to add latent variables and maximize a lower bound (VAEs), or to train
          against a discriminator (GANs). Two ideas from that toolbox carry through everything else on this site: the
@@ -109,11 +113,14 @@ hide_title: true
           on a broad fit (about 1.14 nats), a worse answer than the one-cluster fit.</p>
 </section>
 
-<nav class="pager" aria-label="Previous and next topic"><a class="pager__next" href="{{ '/diffusion-models/diffusion/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Diffusion: noising and denoising</span></a></nav>
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__next" href="{{ '/diffusion-models/diffusion/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Diffusion</span></a></nav>
 
-<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+<aside class="source">
+  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+  <p>These notes are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799: Diffusion &amp; Flow Matching</a> (Spring 2026), taught by Yutong He.</p>
+</aside>
 </div>
 </div>
-<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
-<script src="{{ '/vae-data.js' | relative_url }}?v=1796801590"></script>
-<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801941" defer></script>
+<script src="{{ '/vae-data.js' | relative_url }}?v=1796801941"></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801941"></script>

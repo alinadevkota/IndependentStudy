@@ -6,15 +6,19 @@ author_profile: false
 hide_title: true
 ---
 
-<h1 class="page__title home-title">Diffusion and Flow-Based Models</h1>
-<p class="home-lede">Toy examples and interactive simulations I built while working through <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> (Spring 2026, Yutong He).</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Independent Studies</a><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">Diffusion and Flow-Based Models</span></nav>
+<header class="head">
+<h1 class="page__title">Diffusion and Flow-Based Models</h1>
+<p class="head__sub">Notes, toy examples and interactive simulations</p>
+</header>
+<p class="lede">How generative models turn noise into data, from the variational bound and score matching to flow matching, fast samplers, guidance and text-to-image systems. Each topic has the key equations and demos you can run in the page; most of them use one shared 3D dataset, so the methods can be compared directly.</p>
 
 <p class="grp">Foundations</p>
 <div class="topics">
 <article class="topic">
   <a class="topic__thumb" href="{{ '/diffusion-models/foundations/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/foundations.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
   <div>
-    <h2 class="topic__title"><a href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a></h2>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations</a></h2>
     <p class="topic__body">A VAE on two pipes inside a ring and why it blurs and bridges the gaps, and the two directions of KL divergence.</p>
     <ul class="chips"><li><a href="{{ '/diffusion-models/foundations/' | relative_url }}#d1b">A VAE, and why its samples are blurry</a></li><li><a href="{{ '/diffusion-models/foundations/' | relative_url }}#d1d">Forward vs reverse KL</a></li><li><a href="{{ '/diffusion-models/foundations/' | relative_url }}#d1k">The same comparison in one dimension</a></li></ul>
   </div>
@@ -25,7 +29,7 @@ hide_title: true
 <article class="topic">
   <a class="topic__thumb" href="{{ '/diffusion-models/diffusion/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/diffusion.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
   <div>
-    <h2 class="topic__title"><a href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a></h2>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion</a></h2>
     <p class="topic__body">Noise two 3D pipes inside a ring and denoise them again, and what the network should predict: noise, data or velocity.</p>
     <ul class="chips"><li><a href="{{ '/diffusion-models/diffusion/' | relative_url }}#d2a">The forward and reverse process</a></li><li><a href="{{ '/diffusion-models/diffusion/' | relative_url }}#d6d">ε-, x₀- and v-prediction</a></li></ul>
   </div>
@@ -60,7 +64,7 @@ hide_title: true
 <article class="topic">
   <a class="topic__thumb" href="{{ '/diffusion-models/guidance/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/guidance.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
   <div>
-    <h2 class="topic__title"><a href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a></h2>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance</a></h2>
     <p class="topic__body">The guidance scale, and SDEdit: editing from a rough sketch.</p>
     <ul class="chips"><li><a href="{{ '/diffusion-models/guidance/' | relative_url }}#d7a">The guidance scale</a></li><li><a href="{{ '/diffusion-models/guidance/' | relative_url }}#d7c">SDEdit: faithful or realistic</a></li></ul>
   </div>
@@ -71,11 +75,14 @@ hide_title: true
 <article class="topic">
   <a class="topic__thumb" href="{{ '/diffusion-models/text-to-image/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/text-to-image.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
   <div>
-    <h2 class="topic__title"><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a></h2>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Text-to-image</a></h2>
     <p class="topic__body">Latent diffusion in miniature, and why prompts must be built from tokens.</p>
     <ul class="chips"><li><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}#d9a">Latent diffusion</a></li><li><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}#d9b">Compositional prompts and how text is injected</a></li></ul>
   </div>
 </article>
 </div>
 
-<p class="credit">The notes here are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+<aside class="source">
+  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+  <p>These notes are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799: Diffusion &amp; Flow Matching</a> (Spring 2026), taught by Yutong He.</p>
+</aside>

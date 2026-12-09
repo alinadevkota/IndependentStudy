@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Latent diffusion and text conditioning"
+title: "Text-to-image"
 permalink: /diffusion-models/text-to-image/
 author_profile: false
 wide: true
@@ -11,23 +11,27 @@ hide_title: true
 <nav class="doc__index" aria-label="All topics">
 <p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
 <p class="grp">Foundations</p>
-<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations</a>
 <p class="grp">Generative models</p>
-<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion</a>
 <a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
 <a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
 <p class="grp">Sampling and control</p>
 <a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
-<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance</a>
 <p class="grp">Text-to-image models</p>
-<a class="doc__item is-current" href="{{ '/diffusion-models/text-to-image/' | relative_url }}" aria-current="page">Latent diffusion and text conditioning</a>
+<a class="doc__item is-current" href="{{ '/diffusion-models/text-to-image/' | relative_url }}" aria-current="page">Text-to-image</a>
 <div class="doc__sub">
 <a href="#d9a">Latent diffusion</a>
 <a href="#d9b">Compositional prompts and how text is injected</a>
 </div>
 </nav>
 <div class="doc__main">
-<h1 class="page__title">Latent diffusion and text conditioning</h1>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Independent Studies</a><span class="crumbs__sep" aria-hidden="true">›</span><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">Text-to-image</span></nav>
+<header class="head">
+<h1 class="page__title">Text-to-image</h1>
+<p class="head__sub">Latent diffusion and text conditioning</p>
+</header>
 <p class="lede">Modern text-to-image systems such as Stable Diffusion 3 and FLUX combine an autoencoder that compresses
          images to a latent space, a diffusion or flow model in that space, a text encoder, and a way to feed text into
          the image model. These toys shrink two of those pieces to 2D.</p>
@@ -63,9 +67,12 @@ hide_title: true
                  to a new combination, and conditioning on whole-prompt IDs cannot.</p>
 </section>
 
-<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/guidance/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Guidance and controllable generation</span></a></nav>
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/guidance/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Guidance</span></a></nav>
 
-<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+<aside class="source">
+  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+  <p>These notes are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799: Diffusion &amp; Flow Matching</a> (Spring 2026), taught by Yutong He.</p>
+</aside>
 </div>
 </div>
-<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801941" defer></script>

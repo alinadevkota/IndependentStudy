@@ -11,9 +11,9 @@ hide_title: true
 <nav class="doc__index" aria-label="All topics">
 <p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
 <p class="grp">Foundations</p>
-<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations</a>
 <p class="grp">Generative models</p>
-<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion</a>
 <a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
 <a class="doc__item is-current" href="{{ '/diffusion-models/flow-matching/' | relative_url }}" aria-current="page">Flow matching</a>
 <div class="doc__sub">
@@ -22,12 +22,16 @@ hide_title: true
 </div>
 <p class="grp">Sampling and control</p>
 <a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
-<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance</a>
 <p class="grp">Text-to-image models</p>
-<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Text-to-image</a>
 </nav>
 <div class="doc__main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Independent Studies</a><span class="crumbs__sep" aria-hidden="true">›</span><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">Flow matching</span></nav>
+<header class="head">
 <h1 class="page__title">Flow matching</h1>
+<p class="head__sub">Straight paths from noise to data</p>
+</header>
 <p class="lede">Flow matching takes the simplest route from noise to data: draw a straight line between a noise sample
          and a data point and regress a velocity field onto its slope. Matching these per-pair velocities is equivalent
          to matching the marginal velocity field, and diffusion turns out to be one particular choice of path.</p>
@@ -64,8 +68,11 @@ hide_title: true
 
 <nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/score-based-models/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Score-based models</span></a><a class="pager__next" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Fast sampling</span></a></nav>
 
-<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+<aside class="source">
+  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+  <p>These notes are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799: Diffusion &amp; Flow Matching</a> (Spring 2026), taught by Yutong He.</p>
+</aside>
 </div>
 </div>
-<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
-<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801941" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801941"></script>
