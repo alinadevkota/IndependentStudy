@@ -1,0 +1,59 @@
+---
+layout: single
+title: "Score-based models"
+permalink: /diffusion-models/score-based-models/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<p class="grp">Generative models</p>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item is-current" href="{{ '/diffusion-models/score-based-models/' | relative_url }}" aria-current="page">Score-based models</a>
+<div class="doc__sub">
+<a href="{{ '/slide.html' | relative_url }}">Pitfalls simulation</a>
+<a href="#d4d">Reverse-time SDE vs probability-flow ODE</a>
+</div>
+<a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
+<p class="grp">Sampling and control</p>
+<a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Score-based models</h1>
+<p class="lede">Instead of modeling the density, a score-based model learns its gradient,
+         <span class="m">∇<sub>x</sub> log p(x)</span>, trains it with denoising score matching, and samples with Langevin dynamics.
+         This fails in three ways, and one fix handles all of them: add Gaussian noise at many levels and anneal from
+         large to small. With infinitely many noise levels the process becomes an SDE.</p>
+<div class="eq">{% raw %}\[s_\theta(x) \approx \nabla_x \log p(x), \qquad x_{k+1} = x_k + \eta\,s_\theta(x_k) + \sqrt{2\eta}\;z_k\]<p class="eq__read">The score points toward higher density. Langevin dynamics follows it with a little noise, and for small \(\eta\) and many steps its samples follow \(p\).</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[J(\theta) = \mathbb{E}_{x\sim p,\;\tilde x\sim\mathcal{N}(x,\sigma^2 I)}\,\Big\|\,s_\theta(\tilde x,\sigma) + \frac{\tilde x - x}{\sigma^2}\Big\|^2, \qquad \nabla_{x_t}\log p_t(x_t) = -\frac{\epsilon}{\sigma_t}\]<p class="eq__read">Denoising score matching: the score of noised data is the direction back to the clean point. The second identity is why a noise predictor and a score model are the same network up to a scale.</p>{% endraw %}</div>
+<a class="sim" href="{{ '/slide.html' | relative_url }}"><span>Interactive simulation: the three pitfalls and the Gaussian-noise fix</span><span aria-hidden="true">→</span></a>
+
+<section class="demo" id="d4d">
+<h2>Reverse-time SDE vs probability-flow ODE</h2>
+<p>With infinitely many noise levels the forward process becomes an SDE. It can be reversed with a
+        stochastic process or with a deterministic ODE that has the same distribution at every time. Both run here
+        from the same starting noise, for 300 steps, with the exact score of the two pipes and the ring (shown faintly). Four
+        particles are traced in colour, and the two views rotate together.</p>
+<div class="eq">{% raw %}\[\mathrm{d}x = f(x,t)\,\mathrm{d}t + g(t)\,\mathrm{d}w\]<p class="eq__read">The forward (noising) SDE. For the variance-preserving case used here, \(f = -\tfrac12\beta(t)\,x\) and \(g = \sqrt{\beta(t)}\).</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[\mathrm{d}x = \big[f(x,t) - g(t)^2\,\nabla_x \log p_t(x)\big]\,\mathrm{d}t + g(t)\,\mathrm{d}\bar w \qquad\quad \mathrm{d}x = \big[f(x,t) - \tfrac12\,g(t)^2\,\nabla_x \log p_t(x)\big]\,\mathrm{d}t\]<p class="eq__read">Left: the reverse-time SDE. Right: the probability-flow ODE. The only unknown in either is the score \(\nabla_x\log p_t\). The ODE uses half the score term and no noise, and both have the same distribution \(p_t\) at every time.</p>{% endraw %}</div>
+<div class="widget" data-demo="sdeode"><noscript>This demo needs JavaScript.</noscript></div>
+<p>The SDE paths are jagged random walks and the ODE paths are smooth curves. The same starting point
+        usually ends on a different part of the data under the two, sometimes on a different piece, yet both clouds fill
+        the pipes and the ring equally well (97–98% of samples on the data in each). Same marginals, different paths. The ODE view is what makes fast solvers possible.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/diffusion/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Diffusion: noising and denoising</span></a><a class="pager__next" href="{{ '/diffusion-models/flow-matching/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Flow matching</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>

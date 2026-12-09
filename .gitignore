@@ -1,0 +1,11 @@
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+Gemfile.lock
+/vendor/
+.bundle/
+/node_modules/
+
+# kept local, not for the public repo
+Independent Study Report.docx

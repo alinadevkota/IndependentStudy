@@ -1,0 +1,99 @@
+# Site built on the academicpages template (https://github.com/academicpages/academicpages.github.io)
+locale                   : "en-US"
+site_theme               : "default"   # "default", "air", "sunrise", "mint", "dirt" or "contrast"
+title                    : "Independent Studies"
+title_separator          : "-"
+name                     : &name "Alina Devkota"
+description              : &description "Independent study notes with toy examples and interactive simulations"
+url                      : https://alinadevkota.github.io
+baseurl                  : "/IndependentStudy"
+repository               : "alinadevkota/IndependentStudy"
+
+# Left-hand sidebar. Add more fields from the academicpages template as needed
+# (location, employer, email, googlescholar, orcid, linkedin, ...).
+author:
+  avatar           : "alina.jpg"       # file in /images/
+  name             : "Alina Devkota"
+  bio              : "PhD student (Computer Science)"
+  location         : "United States"
+  employer         : "West Virginia University"
+  uri              : "https://alinadevkota.github.io"
+  googlescholar    : "https://scholar.google.com/citations?user=oo43-CUAAAAJ"
+  github           : "alinadevkota"
+  linkedin         : "https://www.linkedin.com/in/alina-devkota-47415413a/"
+
+breadcrumbs              : false
+words_per_minute         : 160
+future                   : true
+read_more                : "disabled"
+atom_feed:
+  hide                   : true
+analytics:
+  provider               : "false"
+
+include:
+  - .htaccess
+  - _pages
+exclude:
+  - "*.sublime-project"
+  - "*.sublime-workspace"
+  - .asset-cache
+  - .bundle
+  - .github
+  - .sass-cache
+  - assets/js/_main.js
+  - assets/js/plugins
+  - assets/js/theme.js
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE-academicpages
+  - README.md
+  - node_modules
+  - vendor
+  - build_site.py
+  - "*.docx"
+  - "*.zip"
+
+encoding: "utf-8"
+markdown_ext: "markdown,mkdown,mkdn,mkd,md"
+markdown: kramdown
+highlighter: rouge
+lsi: false
+excerpt_separator: "\n\n"
+incremental: false
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  enable_coderay: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: false
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+permalink: /:categories/:title/
+timezone: Etc/UTC
+
+plugins:
+  - jekyll-sitemap
+  - jemoji
+whitelist:
+  - jekyll-sitemap
+  - jemoji
+
+compress_html:
+  clippings: all
+  ignore:
+    envs: development

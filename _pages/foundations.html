@@ -1,0 +1,119 @@
+---
+layout: single
+title: "Foundations: latent variables and KL divergence"
+permalink: /diffusion-models/foundations/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item is-current" href="{{ '/diffusion-models/foundations/' | relative_url }}" aria-current="page">Foundations: latent variables and KL divergence</a>
+<div class="doc__sub">
+<a href="#d1b">A VAE, and why its samples are blurry</a>
+<a href="#d1d">Forward vs reverse KL</a>
+<a href="#d1k">The same comparison in one dimension</a>
+</div>
+<p class="grp">Generative models</p>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
+<a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
+<p class="grp">Sampling and control</p>
+<a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Foundations: latent variables and KL divergence</h1>
+<p class="lede">A generative model fits a distribution <span class="m">p<sub>θ</sub></span> to data. Before diffusion, the main routes were
+         to maximize the likelihood directly, to add latent variables and maximize a lower bound (VAEs), or to train
+         against a discriminator (GANs). Two ideas from that toolbox carry through everything else on this site: the
+         variational bound, and the KL divergence it is built on.</p>
+
+<section class="demo" id="d1b">
+<h2>A VAE, and why its samples are blurry</h2>
+<p>A VAE encodes each point to a latent <span class="m">z</span>, decodes it back, and maximizes the ELBO:
+        a reconstruction term minus <span class="m">KL(q(z|x) ‖ p(z))</span>. The data is the two pipes and the ring used
+        throughout this site, the latent is one-dimensional, and the decoder is Gaussian with a learned noise level.
+        The network was trained beforehand; the three views show what it learned, and they rotate together.</p>
+<div class="eq">{% raw %}\[\log p_\theta(x) \;\ge\; \underbrace{\mathbb{E}_{q_\phi(z\mid x)}\big[\log p_\theta(x\mid z)\big]}_{\text{reconstruction}} \;-\; \underbrace{D_{\mathrm{KL}}\big(q_\phi(z\mid x)\,\|\,p(z)\big)}_{\text{stay close to the prior}}\]<p class="eq__read">The evidence lower bound (ELBO). The gap between the two sides is \(D_{\mathrm{KL}}(q_\phi(z\mid x)\,\|\,p_\theta(z\mid x))\), so the bound is tight only when the encoder matches the true posterior.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[z = \mu_\phi(x) + \sigma_\phi(x)\odot\epsilon, \qquad \epsilon\sim\mathcal{N}(0, I)\]<p class="eq__read">The reparameterization trick: the randomness is moved into \(\epsilon\), so the sample \(z\) is a differentiable function of the encoder's outputs.</p>{% endraw %}</div>
+<div class="widget" data-demo="vae"><noscript>This demo needs JavaScript.</noscript></div>
+<p><strong>Encoder.</strong> Colour is the latent each point is sent to. One number has to cover three
+        separate pieces, and the encoder does it by cutting them up: the first pipe gets mostly negative
+        <span class="m">z</span>, the second mostly positive, and the ring is squeezed into the middle, with stretches
+        of all three interleaved. <strong>Decoder mean.</strong> With one number to work from, the decoder can only
+        draw a curve (orange), and it tries to trace the centre line of every piece, 0.12 away on average. But the
+        prior <span class="m">N(0,1)</span> has no holes and the decoder is continuous, so the curve cannot stop on
+        one piece and restart on another: it jumps between pieces nine times, each time cutting straight across
+        empty space. <strong>Samples.</strong> Draw <span class="m">z ~ N(0,1)</span>, decode, and add the decoder's
+        Gaussian noise (<span class="m">σ = 0.24</span>). Two things go wrong. First, the separation is not
+        respected: 9% of the samples land in the gaps, where there is no data at all. Second, everything about a
+        point other than its position along a piece is something <span class="m">z</span> cannot explain, including
+        how far it is from the centre line, which is what makes a pipe thick or the ring thin. All of that is replaced
+        by the same round fuzz. Compare the first plot with the third: the pipes taper to a point at each end and the
+        ring is a thin wire, and the output is about the same thickness everywhere. <strong>Chart.</strong> The real
+        pipes' thickness rises from 0.07 at the ends to 0.32 in the middle, and the ring's is 0.09 all the way round.
+        The VAE's output stays near 0.37 everywhere, four times too thick on the ring, and a third of its points
+        (33%) are not on the data. This is the 3D version of blurry VAE images. The model pays 3.3 nats of KL to
+        store the piece and the position along it in <span class="m">z</span>.</p>
+</section>
+
+<section class="demo" id="d1d">
+<h2>Forward vs reverse KL</h2>
+<p>A divergence does not need to be symmetric. Here the target <span class="m">p</span> is the same
+          3D data as above, the two pipes and the ring, and the model <span class="m">q</span> is a single round
+          Gaussian, shown as an orange cloud. One blob cannot match three separate pieces, so it has to compromise, and
+          the direction of the KL decides how. <span class="m">KL(p‖q)</span> is what maximum likelihood minimizes;
+          <span class="m">KL(q‖p)</span> is what variational inference minimizes. Place <span class="m">q</span> on a
+          piece, set its width, and let gradient descent minimize either direction from there.</p>
+<div class="eq">{% raw %}\[D_{\mathrm{KL}}(p\,\|\,q) = \mathbb{E}_{x\sim p}\!\left[\log\frac{p(x)}{q(x)}\right] \qquad\quad D_{\mathrm{KL}}(q\,\|\,p) = \mathbb{E}_{x\sim q}\!\left[\log\frac{q(x)}{p(x)}\right]\]<p class="eq__read">The expectation decides who pays. In the forward direction the average is over \(p\), so \(q\) is punished wherever \(p\) has mass and \(q\) does not: it must cover every mode. In the reverse direction the average is over \(q\), so \(q\) is punished only for putting mass where \(p\) has none: it can settle on one mode.</p>{% endraw %}</div>
+<div class="widget" data-demo="kl"><noscript>This demo needs JavaScript.</noscript></div>
+<p><b>Minimize forward KL</b> always ends in the same place: a wide blob in the middle of everything
+          (<span class="m">σ ≈ 0.94</span>, 1.96 nats) that covers both pipes and the ring and all the empty space
+          between them, because <span class="m">q</span> is punished wherever <span class="m">p</span> has mass and it
+          does not. <b>Minimize reverse KL</b> from the starting position shrinks onto the thick middle of the first
+          pipe and ignores everything else (<span class="m">σ ≈ 0.24</span>, 3.2 nats), because
+          <span class="m">q</span> is punished only for putting mass where <span class="m">p</span> has none. Put
+          <span class="m">q</span> on the ring and it becomes a small bead on the wire
+          (<span class="m">σ ≈ 0.12</span>, 4.5 nats). Now set the width to 2 and minimize reverse KL again. It stalls
+          on a medium blob straddling the pipes (<span class="m">σ ≈ 0.6</span>, about 6.9 nats), a second, worse local
+          optimum. The wide forward-KL answer is the VAE's blur in the demo above; the narrow reverse-KL answer is mode
+          collapse.</p>
+<p class="note"><strong>Caveat.</strong> The forward value is exact up to one constant, the entropy of the data, which is estimated once from
+          samples. The reverse value is an average over 256 fixed draws from <span class="m">q</span>, so it is
+          accurate to about two decimals.</p>
+</section>
+
+<section class="demo" id="d1k">
+<h2>The same comparison in one dimension</h2>
+<p>A flat version of the demo above. In the top panel the data <span class="m">p</span> (blue) has two
+          clusters and the model <span class="m">q</span> (orange) is one bell curve, which cannot match both. The
+          bottom panel shows where each direction of KL charges for the mismatch; the size of each shaded area is the
+          number in the readout below. Forward KL (blue) charges wherever there is data the model does not cover.
+          Reverse KL (orange) charges wherever the model puts mass and there is no data. Drag the sliders and watch
+          the two areas change.</p>
+<div class="widget" data-demo="kl1d"><noscript>This demo needs JavaScript.</noscript></div>
+<p>At the start the bell sits between the clusters and both directions charge it: blue over the left
+          cluster, which it misses, and orange in the valley, where it sits and there is no data.
+          <b>Minimize forward KL</b> removes the blue area the only way it can, by widening the bell until it reaches
+          both clusters (<span class="m">σ ≈ 2.1</span>, 0.56 nats), and accepts the orange in the valley.
+          <b>Minimize reverse KL</b> removes the orange area the only way it can, by shrinking the bell onto one
+          cluster (<span class="m">σ ≈ 0.6</span>, 0.69 nats), and accepts a tall blue area over the cluster it
+          abandoned. Tall areas are cut off at the top of the panel.</p>
+<p class="note"><strong>Caveat.</strong> Reverse KL can also get stuck. Set the mean to 0 and the width to 2 and minimize it again: it stalls
+          on a broad fit (about 1.14 nats), a worse answer than the one-cluster fit.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__next" href="{{ '/diffusion-models/diffusion/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Diffusion: noising and denoising</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/vae-data.js' | relative_url }}?v=1796801590"></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>

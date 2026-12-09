@@ -1,0 +1,67 @@
+---
+layout: single
+title: "Fast sampling"
+permalink: /diffusion-models/fast-sampling/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<p class="grp">Generative models</p>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
+<a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
+<p class="grp">Sampling and control</p>
+<a class="doc__item is-current" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}" aria-current="page">Fast sampling</a>
+<div class="doc__sub">
+<a href="#d6a">How few steps can the sampler take?</a>
+<a href="#d6b">Sampling is ODE solving</a>
+</div>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Fast sampling</h1>
+<p class="lede">Vanilla DDPM needs about 1,000 network evaluations per sample. DDIM cuts that by skipping steps, and
+         because sampling can be written as an ODE, solvers such as Heun and DPM-Solver cut it further. The interactive demo uses the <em>exact</em> noised score of the two pipes and the ring, with no trained network, so each difference comes from the sampler alone.</p>
+
+<section class="demo" id="d6a">
+<h2>How few steps can the sampler take?</h2>
+<p>DDIM uses the predicted clean point <span class="m">x̂<sub>0</sub></span> to jump many timesteps at
+        once. Its parameter <span class="m">η</span> sets how much fresh noise each step injects:
+        <span class="m">η = 0</span> is deterministic DDIM and <span class="m">η = 1</span> matches DDPM. The sampler runs
+        on the two pipes and the ring with the exact score, so every artifact comes from the sampler.</p>
+<div class="eq">{% raw %}\[\hat x_0 = \frac{x_t - \sqrt{1-\bar\alpha_t}\,\epsilon_\theta(x_t,t)}{\sqrt{\bar\alpha_t}}, \qquad x_s = \sqrt{\bar\alpha_s}\,\hat x_0 + \sqrt{1-\bar\alpha_s-\sigma^2}\;\epsilon_\theta(x_t,t) + \sigma z\]<p class="eq__read">Predict the clean point, then re-noise it to any earlier time \(s < t\), not only \(t-1\). That freedom is what allows skipping steps.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[\sigma = \eta\,\sqrt{\frac{1-\bar\alpha_s}{1-\bar\alpha_t}}\,\sqrt{1-\frac{\bar\alpha_t}{\bar\alpha_s}}\]<p class="eq__read">\(\eta = 0\) gives \(\sigma = 0\): a deterministic map from noise to sample. \(\eta = 1\) reproduces DDPM's ancestral step.</p>{% endraw %}</div>
+<div class="widget" data-demo="sampler"><noscript>This demo needs JavaScript.</noscript></div>
+<p>From 100 steps down to 20 nothing changes: 96–98% of samples sit on the data. At 10 steps it drops to 80%, and at 5 steps to about 46%, with samples left hanging between the pipes and the ring, and the thin ring blurred.</p>
+<p class="note"><strong>Caveat.</strong> With an exact score, <span class="m">η</span> makes little difference here (46–54% at 5 steps for any value). The large gap usually reported between DDIM and DDPM is for trained models.</p>
+</section>
+
+<section class="demo" id="d6b">
+<h2>Sampling is ODE solving</h2>
+<p>Sampling can be written as solving the probability-flow ODE, so any ODE solver applies. Four are
+                 compared by their error against a high-accuracy solution, as a function of the number of network evaluations
+                 (NFE). On a log-log plot the slope is the solver's order.</p>
+<div class="eq">{% raw %}\[\text{Euler:}\;\; x_{i+1} = x_i + h\,f(x_i, t_i) \qquad\quad \text{Heun:}\;\; x_{i+1} = x_i + \tfrac{h}{2}\big[f(x_i, t_i) + f\big(x_i + h\,f(x_i,t_i),\, t_{i+1}\big)\big]\]<p class="eq__read">Here \(f\) is the right-hand side of the probability-flow ODE. Euler's error shrinks like \(h\); Heun's shrinks like \(h^2\) but costs two network evaluations per step, so it only wins once the steps are small.</p>{% endraw %}</div>
+<figure><a href="{{ '/figures/L6b_ode_solvers.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/figures/L6b_ode_solvers.png' | relative_url }}" width="2340" height="468" loading="lazy" alt="Log-log error curves for four solvers and their samples at 10 network evaluations."></a></figure>
+<p>Euler and DDIM follow a slope of about 1; Heun and DPM-Solver-2 follow a slope of about 2. The curves
+                 cross near 16 NFE, and by 128 NFE the second-order solvers have several times lower error. Below the crossing
+                 the order does not help: at 10 NFE, DPM-Solver-2 scores 17% on-mode and Heun 100%, with Euler and DDIM at 81–83%.</p>
+<p class="note"><strong>Caveat.</strong> A second-order solver takes half as many steps for the same NFE, so its advantage only appears once
+                 those steps are small enough.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/flow-matching/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Flow matching</span></a><a class="pager__next" href="{{ '/diffusion-models/guidance/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Guidance and controllable generation</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>

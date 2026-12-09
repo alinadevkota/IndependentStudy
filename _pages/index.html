@@ -1,0 +1,31 @@
+---
+layout: single
+permalink: /
+author_profile: false
+---
+
+<div class="home-profile">
+  <img src="{{ '/images/' | append: site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
+  <p class="home-profile__name">{{ site.author.name }}</p>
+  <p class="home-profile__bio">{{ site.author.bio }}</p>
+  <ul class="home-profile__facts">
+    {% if site.author.employer %}<li><i class="fas fa-fw fa-building-columns" aria-hidden="true"></i>{{ site.author.employer }}</li>{% endif %}
+    {% if site.author.location %}<li><i class="fas fa-fw fa-location-dot" aria-hidden="true"></i>{{ site.author.location }}</li>{% endif %}
+  </ul>
+  <ul class="chips">
+    {% if site.author.uri %}<li><a href="{{ site.author.uri }}"><i class="fas fa-fw fa-globe" aria-hidden="true"></i>Portfolio</a></li>{% endif %}
+    {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar ai-fw" aria-hidden="true"></i>Google Scholar</a></li>{% endif %}
+    {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}
+    {% if site.author.linkedin %}<li><a href="{{ site.author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}
+  </ul>
+  {% if site.author.uri %}<p class="home-profile__more">My research, publications and projects are on my <a href="{{ site.author.uri }}">portfolio website</a>.</p>{% endif %}
+</div>
+
+<h1 class="page__title home-title">Independent Studies</h1>
+<div class="studies">
+<a class="study" href="{{ '/diffusion-models/' | relative_url }}">
+  <span class="study__thumb"><img src="{{ '/images/thumbs/study-diffusion.png' | relative_url }}" width="800" height="600" alt="" loading="lazy"></span>
+  <span class="study__title">Diffusion and Flow-Based Models</span>
+  <span class="study__body">Diffusion, score-based models, flow matching, fast sampling, guidance and text-to-image, each with toy examples and interactive simulations on one shared 3D dataset.</span>
+</a>
+</div>

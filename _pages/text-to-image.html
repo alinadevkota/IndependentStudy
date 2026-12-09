@@ -1,0 +1,71 @@
+---
+layout: single
+title: "Latent diffusion and text conditioning"
+permalink: /diffusion-models/text-to-image/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<p class="grp">Generative models</p>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
+<a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
+<p class="grp">Sampling and control</p>
+<a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item is-current" href="{{ '/diffusion-models/text-to-image/' | relative_url }}" aria-current="page">Latent diffusion and text conditioning</a>
+<div class="doc__sub">
+<a href="#d9a">Latent diffusion</a>
+<a href="#d9b">Compositional prompts and how text is injected</a>
+</div>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Latent diffusion and text conditioning</h1>
+<p class="lede">Modern text-to-image systems such as Stable Diffusion 3 and FLUX combine an autoencoder that compresses
+         images to a latent space, a diffusion or flow model in that space, a text encoder, and a way to feed text into
+         the image model. These toys shrink two of those pieces to 2D.</p>
+
+<section class="demo" id="d9a">
+<h2>Latent diffusion</h2>
+<p>The data is a swiss roll pushed through a fixed random network into 32 dimensions, standing in for
+                 images that lie on a low-dimensional manifold in pixel space. One pipeline trains an autoencoder with a 2D
+                 latent, runs flow matching in the latent, and decodes. The other runs flow matching directly in 32D with the
+                 same training budget. “NN-dist” is the mean distance from a sample to the nearest real point.</p>
+<div class="eq">{% raw %}\[z = E_\phi(x), \qquad L = \mathbb{E}\,\big\|\,v_\theta(z_t, t) - (z_1 - z_0)\big\|^2, \qquad \hat x = D_\phi(\hat z)\]<p class="eq__read">The generative model never sees \(x\). It learns a flow between noise and latents \(z\), and the frozen decoder \(D_\phi\) turns generated latents back into data.</p>{% endraw %}</div>
+<figure><a href="{{ '/figures/L9a_latent_diffusion.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/figures/L9a_latent_diffusion.png' | relative_url }}" width="1950" height="494" loading="lazy" alt="Four panels: the autoencoder latent space, real data, decoded latent samples, and smeared samples from the 32D model."></a></figure>
+<p>The autoencoder recovers the roll in its latent space. Samples generated in the latent and decoded stay
+                 on the manifold (NN-dist 0.087; real data scores 0.120 because of its own noise). The model trained directly in
+                 32D smears the inner turns of the roll together and scores 0.164. With the same budget, generating in a small
+                 learned space is the easier problem.</p>
+</section>
+
+<section class="demo" id="d9b">
+<h2>Compositional prompts and how text is injected</h2>
+<p>A “prompt” is two tokens, a shape (ring or blob) and a position (left, right, top, bottom). Seven of
+                 the eight combinations are used in training and “ring at top” is held out. Three models differ only in how the
+                 prompt is fed in: one ID per whole prompt, a sum of token embeddings, or the same tokens through a
+                 cross-attention layer as in Stable Diffusion. The red dashed circle is the target.</p>
+<div class="eq">{% raw %}\[c_{\text{id}} = e(\text{prompt}) \qquad\quad c_{\text{tokens}} = \sum_k e(\text{token}_k) \qquad\quad \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\Big(\frac{QK^\top}{\sqrt d}\Big)V\]<p class="eq__read">Three ways to feed the prompt in. One embedding per prompt shares nothing between prompts. Summing token embeddings reuses “ring” and “top” across prompts. Cross-attention lets the model's features (\(Q\)) query the token embeddings (\(K, V\)).</p>{% endraw %}</div>
+<figure><a href="{{ '/figures/L9b_compositional_prompts.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/figures/L9b_compositional_prompts.png' | relative_url }}" width="1287" height="1300" loading="lazy" alt="A three-by-three grid: three conditioning methods on two seen prompts and one unseen prompt."></a></figure>
+<p>All three models handle the prompts they were trained on. On the unseen “ring at top”, the prompt-ID
+                 model has nothing to go on and draws a large ring in the wrong place. The token-sum model draws a rough ring at
+                 the top, composing a shape and a position it has only seen separately. The cross-attention model gets the
+                 position right but draws a blob with a tail.</p>
+<p class="note"><strong>Caveat.</strong> In this run cross-attention recovers only one of the two attributes, so it does worse than the
+                 simpler token sum. What the demo supports is the first comparison: conditioning on reusable tokens generalizes
+                 to a new combination, and conditioning on whole-prompt IDs cannot.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/guidance/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Guidance and controllable generation</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>

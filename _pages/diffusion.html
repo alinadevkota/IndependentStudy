@@ -1,0 +1,70 @@
+---
+layout: single
+title: "Diffusion: noising and denoising"
+permalink: /diffusion-models/diffusion/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<p class="grp">Generative models</p>
+<a class="doc__item is-current" href="{{ '/diffusion-models/diffusion/' | relative_url }}" aria-current="page">Diffusion: noising and denoising</a>
+<div class="doc__sub">
+<a href="#d2a">The forward and reverse process</a>
+<a href="#d6d">ε-, x₀- and v-prediction</a>
+</div>
+<a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
+<a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
+<p class="grp">Sampling and control</p>
+<a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Diffusion: noising and denoising</h1>
+<p class="lede">Diffusion destroys data gradually with Gaussian noise and learns to undo each small step. DDPM made this
+         practical by fixing the reverse variances, predicting the added noise, and training with a simple unweighted loss.</p>
+
+<section class="demo" id="d2a">
+<h2>The forward and reverse process</h2>
+<p>The forward process has a closed form at any step,
+          <span class="m">x<sub>t</sub> = √ᾱ<sub>t</sub>·x<sub>0</sub> + √(1−ᾱ<sub>t</sub>)·ε</span>, where
+          <span class="m">ᾱ<sub>t</sub></span> is the share of signal left. The data, here and in every interactive demo on this site, is two separate pipes inside a ring, in three dimensions. Each pipe is solid and curved, with a round cross-section that tapers smoothly to a point at both ends and bulges in the middle, and the two spiral around a common axis on opposite sides, one full turn, like the two strands of DNA. A thin circular ring sits around their middle and encloses them. None of the three pieces touch. So the data has three clusters with empty space between them. Each piece has its own colour, blue for the first pipe, orange for the second and green for the ring, shading from light to dark along it. Drag the timestep to noise it, switch between DDPM's linear schedule and the cosine schedule, and drag the plot to rotate it. Then run the reverse process: 250 ancestral sampling steps from pure noise back to data.</p>
+<div class="eq">{% raw %}\[q(x_t\mid x_0) = \mathcal{N}\!\big(\sqrt{\bar\alpha_t}\,x_0,\;(1-\bar\alpha_t)\,I\big), \qquad \bar\alpha_t = \prod_{s=1}^{t}(1-\beta_s)\]<p class="eq__read">Any noise level can be sampled in one shot. The signal-to-noise ratio is \(\bar\alpha_t/(1-\bar\alpha_t)\); the schedule \(\beta_t\) only decides how fast it falls.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[L_{\text{simple}} = \mathbb{E}_{x_0,\,\epsilon,\,t}\,\big\|\,\epsilon - \epsilon_\theta\big(\sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\epsilon,\; t\big)\big\|^2\]<p class="eq__read">Training: noise a data point, then ask the network which noise was added. This is the variational bound with its per-timestep weights dropped.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[x_{t-1} = \frac{1}{\sqrt{\alpha_t}}\Big(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon_\theta(x_t, t)\Big) + \sigma_t z, \qquad z\sim\mathcal{N}(0, I)\]<p class="eq__read">One reverse step: remove a little of the predicted noise, then add fresh noise \(\sigma_t z\). The fresh noise is why two runs from the same start end in different places.</p>{% endraw %}</div>
+<div class="widget" data-demo="diffusion"><noscript>This demo needs JavaScript.</noscript></div>
+<p>With the linear schedule the shapes are fuzzy by <span class="m">t = 100</span> (<span class="m">ᾱ = 0.90</span>), have lost their detail by 250 (0.52), and at 500 only 8% of the signal remains and everything has merged into one ball, so the second half of the chain is nearly pure noise. The cosine schedule still keeps 49% at <span class="m">t = 500</span>.
+          In the reverse run the cloud stays a ball for most of the steps and splits back into the pipes and the ring only near the end, roughly the last 10–20% of timesteps under the linear schedule. Rotate the plot to see the gaps between them.</p>
+<p class="note"><strong>Caveat.</strong> The reverse run does not use a trained network. It uses the exact denoiser for a smoothed copy of the
+          data: points sampled from the pipes and the ring, each widened into a small Gaussian blob. Every other demo uses the same smoothed copy. That is why the samples land on the data but make it look a little thicker than the original.</p>
+</section>
+
+<section class="demo" id="d6d">
+<h2>ε-, x₀- and v-prediction</h2>
+<p>A network can output the noise, the clean point, or the velocity
+                 <span class="m">v = α<sub>t</sub>·ε − σ<sub>t</sub>·x<sub>0</sub></span>. They are equivalent on paper. They
+                 differ in how an error in the output turns into an error in <span class="m">x<sub>0</sub></span> and
+                 <span class="m">ε</span>, which the first two panels compute and the third checks by adding noise of size 0.1 to each output.</p>
+<div class="eq">{% raw %}\[x_t = \alpha_t x_0 + \sigma_t \epsilon, \qquad v = \alpha_t\,\epsilon - \sigma_t\,x_0, \qquad \alpha_t^2 + \sigma_t^2 = 1\]<p class="eq__read">The three targets carry the same information; given \(x_t\), any one determines the other two.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[\hat x_0 = \frac{x_t - \sigma_t\,\hat\epsilon}{\alpha_t} \qquad\quad \hat\epsilon = \frac{x_t - \alpha_t\,\hat x_0}{\sigma_t} \qquad\quad \hat x_0 = \alpha_t x_t - \sigma_t \hat v, \;\; \hat\epsilon = \sigma_t x_t + \alpha_t \hat v\]<p class="eq__read">Reading off the coefficients: an error in \(\hat\epsilon\) is multiplied by \(\sigma_t/\alpha_t\) on its way to \(\hat x_0\), which explodes at high noise; an error in \(\hat x_0\) is multiplied by \(\alpha_t/\sigma_t\) on its way to \(\hat\epsilon\), which explodes at low noise. With \(v\), every coefficient is at most 1.</p>{% endraw %}</div>
+<figure><a href="{{ '/figures/L6d_parameterizations.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/figures/L6d_parameterizations.png' | relative_url }}" width="1950" height="468" loading="lazy" alt="Three log-scale plots of error amplification against log-SNR for three parameterizations."></a></figure>
+<p>With ε-prediction a unit output error becomes a 100× error in <span class="m">x<sub>0</sub></span> at
+                 high noise (log-SNR ≈ −9). With x₀-prediction the same happens to <span class="m">ε</span> at low noise. With
+                 v-prediction both stay at or below 1 everywhere. The measured errors match: ε-prediction's
+                 <span class="m">x<sub>0</sub></span> error exceeds 10 at the noisy end, while the other two stay near 0.12.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/foundations/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Foundations: latent variables and KL divergence</span></a><a class="pager__next" href="{{ '/diffusion-models/score-based-models/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Score-based models</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>

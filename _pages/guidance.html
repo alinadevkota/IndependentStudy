@@ -1,0 +1,74 @@
+---
+layout: single
+title: "Guidance and controllable generation"
+permalink: /diffusion-models/guidance/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<p class="grp">Generative models</p>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
+<a class="doc__item" href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a>
+<p class="grp">Sampling and control</p>
+<a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
+<a class="doc__item is-current" href="{{ '/diffusion-models/guidance/' | relative_url }}" aria-current="page">Guidance and controllable generation</a>
+<div class="doc__sub">
+<a href="#d7a">The guidance scale</a>
+<a href="#d7c">SDEdit: faithful or realistic</a>
+</div>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Guidance and controllable generation</h1>
+<p class="lede">Bayes' rule splits a conditional score into the unconditional score plus a guidance term,
+         <span class="m">∇log p(x|c) = ∇log p(x) + ∇log p(c|x)</span>. That split makes it possible to steer a pretrained model
+         with a classifier, with a loss on the predicted clean image, with a rough sketch (SDEdit), or with
+         classifier-free guidance.</p>
+
+<section class="demo" id="d7a">
+<h2>The guidance scale</h2>
+<p>Classifier guidance adds <span class="m">w·∇log p(c|x<sub>t</sub>)</span> to the score.
+        Classifier-free guidance adds <span class="m">w·[∇log p(x<sub>t</sub>|c) − ∇log p(x<sub>t</sub>)]</span>. By
+        Bayes' rule these are the same quantity, so with exact scores, as here, one slider covers both. The two pipes are classes A and B
+        and the ring is class C. Pick one and raise <span class="m">w</span>.</p>
+<div class="eq">{% raw %}\[\nabla_{x_t}\log p(x_t\mid c) = \nabla_{x_t}\log p(x_t) + \nabla_{x_t}\log p(c\mid x_t)\]<p class="eq__read">Bayes' rule in score form: the conditional score is the unconditional score plus the gradient of a classifier.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[\tilde\epsilon = \epsilon_\theta(x_t, \varnothing) + w\,\big[\epsilon_\theta(x_t, c) - \epsilon_\theta(x_t, \varnothing)\big] \quad\Longleftrightarrow\quad \tilde p_w(x_t\mid c) \;\propto\; p(x_t)\,p(c\mid x_t)^{\,w}\]<p class="eq__read">Classifier-free guidance. Raising the classifier term to the power \(w\) sharpens it: for \(w > 1\) the sampler favours points the classifier is most sure about, which is not the true conditional distribution any more.</p>{% endraw %}</div>
+<div class="widget" data-demo="guidance"><noscript>This demo needs JavaScript.</noscript></div>
+<p>At <span class="m">w = 0</span> sampling ignores the class and the samples cover all three pieces. At
+        <span class="m">w = 1</span> they are exactly that piece's distribution (for class A,
+        about 42% on the outer half of the pipe, the side facing away from the other strand). Beyond that the class is already certain, and extra guidance only pushes samples
+        farther from the other classes. For a pipe the other strand is on the inner side,
+        so the inner side empties and the samples crowd onto the outer one: 52% on the outer half at
+        <span class="m">w = 3</span> and 80% at <span class="m">w = 8</span>. The ring, class C, has both pipes inside it and is pushed outward harder: 94% on its outer half at <span class="m">w = 3</span>, and at <span class="m">w = 8</span> a fifth of the samples have left the ring altogether. More unmistakably the requested class, less
+        diverse, and no longer the data distribution. This is the over-saturation seen in images at high guidance
+        scales.</p>
+</section>
+
+<section class="demo" id="d7c">
+<h2>SDEdit: faithful or realistic</h2>
+<p>SDEdit takes a rough input, noises it up to an intermediate time <span class="m">t<sub>0</sub></span>, and
+        denoises from there. The “sketch” here is a straight line through the middle of the shape, which is not something the data
+        contains: only 23% of it happens to lie on the data.</p>
+<div class="eq">{% raw %}\[x_{t_0} = \alpha_{t_0}\,x_{\text{sketch}} + \sigma_{t_0}\,\epsilon, \qquad \text{then run the reverse process from } t_0 \text{ to } 0\]<p class="eq__read">\(t_0\) sets how much of the sketch survives. The noise must be large enough to hide what is unrealistic about the sketch and small enough to keep its layout.</p>{% endraw %}</div>
+<div class="widget" data-demo="sdedit"><noscript>This demo needs JavaScript.</noscript></div>
+<p>At <span class="m">t<sub>0</sub> = 0.02</span> the output is still mostly the line (31% on the data). By <span class="m">t<sub>0</sub> = 0.1</span>, 81% of the points have been pulled onto the nearest piece, having moved 0.58 on average, and by 0.2 it is 93%. Past that the output is as realistic as it will get, and more
+        noise only moves points farther from where the sketch put them: 1.0 at 0.2, 1.9 at 0.5, and 2.2 at
+        <span class="m">t<sub>0</sub> = 1</span>, where the sketch has no influence left. Extra noise costs
+        faithfulness and buys no more realism.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Fast sampling</span></a><a class="pager__next" href="{{ '/diffusion-models/text-to-image/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Latent diffusion and text conditioning</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>

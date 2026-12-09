@@ -1,0 +1,81 @@
+---
+layout: single
+title: "Diffusion and Flow-Based Models"
+permalink: /diffusion-models/
+author_profile: false
+hide_title: true
+---
+
+<h1 class="page__title home-title">Diffusion and Flow-Based Models</h1>
+<p class="home-lede">Toy examples and interactive simulations I built while working through <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> (Spring 2026, Yutong He).</p>
+
+<p class="grp">Foundations</p>
+<div class="topics">
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/foundations/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/foundations.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a></h2>
+    <p class="topic__body">A VAE on two pipes inside a ring and why it blurs and bridges the gaps, and the two directions of KL divergence.</p>
+    <ul class="chips"><li><a href="{{ '/diffusion-models/foundations/' | relative_url }}#d1b">A VAE, and why its samples are blurry</a></li><li><a href="{{ '/diffusion-models/foundations/' | relative_url }}#d1d">Forward vs reverse KL</a></li><li><a href="{{ '/diffusion-models/foundations/' | relative_url }}#d1k">The same comparison in one dimension</a></li></ul>
+  </div>
+</article>
+</div>
+<p class="grp">Generative models</p>
+<div class="topics">
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/diffusion/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/diffusion.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a></h2>
+    <p class="topic__body">Noise two 3D pipes inside a ring and denoise them again, and what the network should predict: noise, data or velocity.</p>
+    <ul class="chips"><li><a href="{{ '/diffusion-models/diffusion/' | relative_url }}#d2a">The forward and reverse process</a></li><li><a href="{{ '/diffusion-models/diffusion/' | relative_url }}#d6d">ε-, x₀- and v-prediction</a></li></ul>
+  </div>
+</article>
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/score-based-models/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/score-based-models.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a></h2>
+    <p class="topic__body">The three pitfalls of score-based sampling, and the reverse SDE against the probability-flow ODE on the same shape.</p>
+    <ul class="chips"><li><a href="{{ '/slide.html' | relative_url }}">Pitfalls simulation</a></li><li><a href="{{ '/diffusion-models/score-based-models/' | relative_url }}#d4d">Reverse-time SDE vs probability-flow ODE</a></li></ul>
+  </div>
+</article>
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/flow-matching/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/flow-matching.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/flow-matching/' | relative_url }}">Flow matching</a></h2>
+    <p class="topic__body">Why flow matching needs many steps, and how reflow straightens the paths.</p>
+    <ul class="chips"><li><a href="{{ '/diffusion-models/flow-matching/' | relative_url }}#d5a">Flow matching, and why it needs many steps</a></li><li><a href="{{ '/diffusion-models/flow-matching/' | relative_url }}#d5b">Reflow: straighter paths, fewer steps</a></li></ul>
+  </div>
+</article>
+</div>
+<p class="grp">Sampling and control</p>
+<div class="topics">
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/fast-sampling.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a></h2>
+    <p class="topic__body">DDIM with fewer and fewer steps, and why higher-order ODE solvers converge faster.</p>
+    <ul class="chips"><li><a href="{{ '/diffusion-models/fast-sampling/' | relative_url }}#d6a">How few steps can the sampler take?</a></li><li><a href="{{ '/diffusion-models/fast-sampling/' | relative_url }}#d6b">Sampling is ODE solving</a></li></ul>
+  </div>
+</article>
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/guidance/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/guidance.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a></h2>
+    <p class="topic__body">The guidance scale, and SDEdit: editing from a rough sketch.</p>
+    <ul class="chips"><li><a href="{{ '/diffusion-models/guidance/' | relative_url }}#d7a">The guidance scale</a></li><li><a href="{{ '/diffusion-models/guidance/' | relative_url }}#d7c">SDEdit: faithful or realistic</a></li></ul>
+  </div>
+</article>
+</div>
+<p class="grp">Text-to-image models</p>
+<div class="topics">
+<article class="topic">
+  <a class="topic__thumb" href="{{ '/diffusion-models/text-to-image/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/thumbs/text-to-image.png' | relative_url }}" width="320" height="240" alt="" loading="lazy"></a>
+  <div>
+    <h2 class="topic__title"><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a></h2>
+    <p class="topic__body">Latent diffusion in miniature, and why prompts must be built from tokens.</p>
+    <ul class="chips"><li><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}#d9a">Latent diffusion</a></li><li><a href="{{ '/diffusion-models/text-to-image/' | relative_url }}#d9b">Compositional prompts and how text is injected</a></li></ul>
+  </div>
+</article>
+</div>
+
+<p class="credit">The notes here are based on materials from <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>

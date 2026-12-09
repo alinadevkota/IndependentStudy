@@ -1,0 +1,71 @@
+---
+layout: single
+title: "Flow matching"
+permalink: /diffusion-models/flow-matching/
+author_profile: false
+wide: true
+hide_title: true
+---
+
+<div class="doc">
+<nav class="doc__index" aria-label="All topics">
+<p class="doc__index-head"><a href="{{ '/diffusion-models/' | relative_url }}">Diffusion and Flow-Based Models</a></p>
+<p class="grp">Foundations</p>
+<a class="doc__item" href="{{ '/diffusion-models/foundations/' | relative_url }}">Foundations: latent variables and KL divergence</a>
+<p class="grp">Generative models</p>
+<a class="doc__item" href="{{ '/diffusion-models/diffusion/' | relative_url }}">Diffusion: noising and denoising</a>
+<a class="doc__item" href="{{ '/diffusion-models/score-based-models/' | relative_url }}">Score-based models</a>
+<a class="doc__item is-current" href="{{ '/diffusion-models/flow-matching/' | relative_url }}" aria-current="page">Flow matching</a>
+<div class="doc__sub">
+<a href="#d5a">Flow matching, and why it needs many steps</a>
+<a href="#d5b">Reflow: straighter paths, fewer steps</a>
+</div>
+<p class="grp">Sampling and control</p>
+<a class="doc__item" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}">Fast sampling</a>
+<a class="doc__item" href="{{ '/diffusion-models/guidance/' | relative_url }}">Guidance and controllable generation</a>
+<p class="grp">Text-to-image models</p>
+<a class="doc__item" href="{{ '/diffusion-models/text-to-image/' | relative_url }}">Latent diffusion and text conditioning</a>
+</nav>
+<div class="doc__main">
+<h1 class="page__title">Flow matching</h1>
+<p class="lede">Flow matching takes the simplest route from noise to data: draw a straight line between a noise sample
+         and a data point and regress a velocity field onto its slope. Matching these per-pair velocities is equivalent
+         to matching the marginal velocity field, and diffusion turns out to be one particular choice of path.</p>
+
+<section class="demo" id="d5a">
+<h2>Flow matching, and why it needs many steps</h2>
+<p>Flow matching draws a straight line from a noise sample <span class="m">x<sub>0</sub></span> to a data
+        point <span class="m">x<sub>1</sub></span> and trains <span class="m">v<sub>θ</sub></span> to predict
+        <span class="m">x<sub>1</sub> − x<sub>0</sub></span>. What the network converges to is the marginal velocity,
+        the average over every line passing through a point. For the two pipes and the ring that average has a closed form,
+        so this demo integrates the exact field with Euler steps and no network.</p>
+<div class="eq">{% raw %}\[x_t = (1-t)\,x_0 + t\,x_1, \qquad L_{\text{CFM}} = \mathbb{E}_{x_0,\,x_1,\,t}\,\big\|\,v_\theta(x_t, t) - (x_1 - x_0)\big\|^2\]<p class="eq__read">Training: pair a noise sample \(x_0\) with a data point \(x_1\), pick a point on the line between them, and regress onto the line's slope.</p>{% endraw %}</div>
+<div class="eq">{% raw %}\[v(x,t) = \mathbb{E}\big[\,x_1 - x_0 \;\big|\; x_t = x\,\big], \qquad \frac{\mathrm{d}x}{\mathrm{d}t} = v(x,t), \qquad x_{t+h} = x_t + h\,v(x_t, t)\]<p class="eq__read">What the regression converges to is the average slope over all pairs passing through \(x\). At \(t=0\), \(x_t = x_0\) says nothing about \(x_1\), so \(v(x,0) = \mathbb{E}[x_1] - x\): a single Euler step of size 1 lands exactly on the data mean.</p>{% endraw %}</div>
+<div class="widget" data-demo="flow"><noscript>This demo needs JavaScript.</noscript></div>
+<p>With one step every sample lands on the mean of the data, a single dot in the empty space between the two pipes: at
+        <span class="m">t = 0</span> the noise says nothing about which piece to go to, so the average velocity
+        points at the centre. Two steps put 44% of samples on the data, four steps 85%, and eight or more about 97%.
+        The traced paths bend early and straighten later. Each training line is straight but the marginal paths are
+        not, which is the problem reflow addresses below.</p>
+</section>
+
+<section class="demo" id="d5b">
+<h2>Reflow: straighter paths, fewer steps</h2>
+<p>Reflow samples the trained model to get (noise, output) pairs and trains a second model on those pairs.
+                 The pairs no longer cross, so the new paths are nearly straight. Quality is the sliced Wasserstein distance
+                 (SW) to the data, lower is better.</p>
+<div class="eq">{% raw %}\[\hat x_1 = x_0 + \int_0^1 v_\theta(x_t, t)\,\mathrm{d}t, \qquad L_{\text{reflow}} = \mathbb{E}_{x_0,\,t}\,\big\|\,v_{\theta'}(x_t, t) - (\hat x_1 - x_0)\big\|^2\]<p class="eq__read">The second model is trained on pairs \((x_0, \hat x_1)\) produced by the first. Each noise point now has exactly one partner, so the training lines no longer cross and their average is close to a straight line.</p>{% endraw %}</div>
+<figure><a href="{{ '/figures/L5b_reflow.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/figures/L5b_reflow.png' | relative_url }}" width="1690" height="858" loading="lazy" alt="Two rows comparing the original and reflowed models at 1, 2 and 4 Euler steps, with their trajectories."></a></figure>
+<p>The first model needs many steps: one Euler step collapses everything to the data mean (SW 1.70), and four
+                 steps still give a smeared checkerboard (0.44). After one round of reflow a single step gives SW 0.078, the
+                 same as four steps (0.077), and the curvature measure falls from 1.56 to 0.000. The reflowed cells are slightly
+                 softer than the original data, since the second model learns from the first model's samples.</p>
+</section>
+
+<nav class="pager" aria-label="Previous and next topic"><a class="pager__prev" href="{{ '/diffusion-models/score-based-models/' | relative_url }}"><span class="pager__label">← Previous</span><span class="pager__title">Score-based models</span></a><a class="pager__next" href="{{ '/diffusion-models/fast-sampling/' | relative_url }}"><span class="pager__label">Next →</span><span class="pager__title">Fast sampling</span></a></nav>
+
+<p class="credit">Based on <a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799 Diffusion &amp; Flow Matching</a> by Yutong He.</p>
+</div>
+</div>
+<script src="{{ '/assets/js/index-pane.js' | relative_url }}?v=1796801590" defer></script>
+<script src="{{ '/demos.js' | relative_url }}?v=1796801590"></script>
